@@ -39,17 +39,17 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 ## Test plan
 
 - Data tier: `npm run test:data --prefix octofit-tracker/backend`
-  - Result: 4 of 5 tests fail because required model validation is not implemented. The seed/idempotency test passes.
+  - Result: 5 of 5 tests pass.
 - API tier: `npm run test:api --prefix octofit-tracker/backend`
-  - Result: 4 of 4 tests fail. Activity/team POST handlers return 501, leaderboard data is empty, and workout suggestions omit the required reason.
+  - Result: 4 of 4 tests pass.
 - Presentation tier: `npm test --prefix octofit-tracker/frontend`
-  - Result: 15 of 15 tests fail because the route components do not yet render API data or loading, empty, and error states.
+  - Result: 15 of 15 tests pass, including loading, empty, and accessible error states for each route.
 - Exercise validation: `node --test tests/exercise-validation.test.mjs`
   - Result: 2 of the repository checks fail: the README badge template values and missing `.github/steps/2-step.md`.
 - Backend build: `npm run build --prefix octofit-tracker/backend`
-  - Run after data and API contracts pass to catch TypeScript errors without using emitted JavaScript.
+  - Result: TypeScript check passes.
 - Frontend build: `npm run build --prefix octofit-tracker/frontend`
-  - Run after presentation contracts pass to verify the TypeScript and Vite production build.
+  - Result: TypeScript check and Vite production build pass.
 
 Implementation order:
 
